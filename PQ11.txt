@@ -1,0 +1,254 @@
+﻿Chapter 11
+
+Field Isolation and Composition
+Governing Interaction Between Field Executions
+
+proFQuansistor
+
+Abstract
+This document formalizes field isolation and composition as first-class
+governance mechanisms within the Quantum Virtual Machine. While
+field-native execution defines how computation evolves and governance
+defines how execution is admitted and constrained, isolation and com-
+position define how multiple field executions may coexist, interact, or
+remain separated.
+Field isolation is defined as the categorical exclusion of cross-domain
+operator influence unless explicitly authorized. Composition is defined
+as a governed act that permits structured interaction between isolated
+execution domains under contract enforcement. Neither mechanism alters
+the execution semantics of the Quansistor Field Processor; both operate
+exclusively at the governance layer.
+The chapter establishes isolation as the default condition of execution
+domains and composition as an explicit, contract-bound exception. It
+formalizes compositional interfaces, hierarchical domain structures, and
+admissibility conditions for cross-field interaction. By doing so, it provides
+the foundation for secure multi-tenant execution, controlled collaboration
+between computational fields, and scalable field-native systems.
+
+This document builds upon the governance architecture introduced in the previous chapter and
+prepares the ground for execution mode specialization, deterministic and probabilistic domain
+interaction, and system-level orchestration across large field computing infrastructures.
+
+1 Execution Domains as Isolation Primitives
+In field-native systems governed by QVM, isolation is not an implementation detail but a
+foundational governance primitive. This chapter establishes execution domains as the minimal
+units of isolation through which field-native computation may be admitted, separated, and
+composed without altering execution semantics.
+An execution domain is defined as a governed envelope within which field-native execution
+occurs under a fixed governance configuration. This configuration includes an active contract set,
+admissibility modulation rules, execution mode parameters, and visibility constraints. Crucially,
+an execution domain does not introduce new execution laws; it constrains and contextualizes the
+laws already defined by QFP.
+Isolation is achieved by treating execution domains as disjoint admissibility regions. Operator
+actions originating in one domain are categorically prohibited from affecting field configurations
+belonging to another domain unless an explicit compositional interface has been established.
+
+58
+
+
+
+This prohibition is enforced by governance-level admissibility constraints rather than by runtime
+mediation or physical separation.
+Execution domains therefore function as isolation primitives. They define the boundary within
+which execution effects are confined and beyond which no influence may propagate by default.
+Unlike processes or virtual machines in classical systems, domains do not encapsulate state or
+execution threads; they encapsulate *permission to influence* the field.
+Because isolation is expressed through admissibility rather than through duplication or serializa-
+tion, multiple execution domains may coexist on a shared physical substrate. Field configurations
+associated with different domains may be represented within the same underlying structure while
+remaining normatively isolated. This enables dense multi-tenant execution without sacrificing
+safety or integrity.
+Isolation primitives are invariant under concurrency. Parallel execution within a domain does
+not weaken isolation guarantees, and concurrent execution across domains cannot introduce
+interference because cross-domain operator influence is inadmissible by construction. Isolation
+therefore scales naturally with the intrinsic parallelism of field-native execution.
+Execution domains also define the scope of responsibility and accountability. Governance
+decisions—such as contract activation, execution mode selection, and projection permissions—are
+applied at the domain boundary. This ensures that accountability is attributed to domain
+configuration rather than to individual operator actions or execution trajectories.
+By defining execution domains as isolation primitives, this chapter establishes the foundational
+unit through which QVM governs field-native computation. Isolation becomes a structural
+property of admissibility rather than a procedural safeguard, providing a robust basis for
+controlled composition, failure containment, and scalable multi-domain field systems developed
+in subsequent chapters.
+
+2 Absolute vs Conditional Isolation
+
+Isolation in QVM is not monolithic. While isolation is the default condition for execution domains,
+its strictness may vary according to governance intent. This chapter distinguishes between absolute
+isolation and conditional isolation, formalizing both as governance-level admissibility regimes.
+Absolute isolation is defined as the categorical prohibition of any cross-domain operator influence.
+Under absolute isolation, no operator action originating in one execution domain may affect
+the field configuration of another domain, directly or indirectly. This prohibition admits no
+exceptions and is invariant under execution context, scheduling modulation, or execution mode.
+Absolute isolation establishes maximal separation and is suitable for safety-critical, adversarial,
+or mutually untrusted execution contexts.
+Conditional isolation permits limited cross-domain interaction under explicitly defined conditions.
+Such interaction is never implicit. It is enabled only through governance-approved compositional
+interfaces that specify admissible coupling points between domains. Conditional isolation therefore
+remains isolation by default, with narrowly scoped and contract-bound exceptions.
+The distinction between absolute and conditional isolation is normative rather than technical.
+Both are enforced through admissibility constraints at the governance layer, not through physical
+separation or runtime mediation. The difference lies in whether the admissibility predicate admits
+any cross-domain operator compositions at all.
+Conditional isolation requires explicit specification of interaction scope. Governance policies
+must define:
+
+• which domains may interact,
+
+59
+
+
+
+• which operator classes are permitted to cross boundaries,
+• under what contract conditions such interaction is admissible,
+• and how resulting effects are confined or propagated.
+
+Any interaction outside these specifications is categorically inadmissible.
+Importantly, conditional isolation does not weaken execution guarantees. Because all permitted
+interactions are contract-governed, isolation invariants remain intact. Conditional interfaces do
+not grant unrestricted access; they define controlled transformations whose effects are auditable
+and reversible at the governance level.
+Isolation modes may be mixed hierarchically. A domain may enforce absolute isolation with
+respect to some domains while permitting conditional interaction with others. This enables
+fine-grained governance structures in which trust relationships and collaboration scopes are
+explicitly encoded rather than assumed.
+By distinguishing absolute from conditional isolation, this chapter clarifies how QVM balances
+safety and composability. Absolute isolation provides a secure baseline, while conditional isolation
+enables cooperation without sacrificing normative guarantees. This distinction prepares the
+ground for formalizing compositional interfaces and interaction protocols between field execution
+domains in the next chapter.
+
+3 Compositional Interfaces Between Fields
+Compositional interfaces provide the sole admissible mechanism by which isolated execution
+domains may interact within QVM. Unlike classical interfaces, which expose callable functions
+or shared state, compositional interfaces define governed interaction surfaces through which field
+effects may be coupled under explicit normative constraints.
+A compositional interface is defined as a contract-bound admissibility relation between two or more
+execution domains. It specifies a restricted set of operator interactions that are permitted to cross
+domain boundaries, together with the conditions under which such interactions are admissible.
+The interface does not transmit commands or data; it permits specific field transformations
+whose effects are jointly governed.
+Formally, let DA and DB denote two execution domains under conditional isolation. A composi-
+tional interface IA,B defines a subset of cross-domain operator compositions
+
+IA,B ⊆ OA × OB
+
+that are admissible under a shared contract set. Any operator interaction not explicitly included
+in IA,B is categorically inadmissible.
+Interfaces are declarative rather than procedural. They do not specify how interaction occurs
+step by step, but which combined transformations are permitted in principle. This declarative
+nature ensures that interface behavior remains invariant under concurrency, nondeterminism,
+and scheduling modulation within each domain.
+Compositional interfaces are symmetric by default. Interaction effects must satisfy the active
+contracts of all participating domains simultaneously. No domain may unilaterally impose effects
+on another through an interface. Asymmetric interfaces may be defined explicitly, but only by
+encoding directional constraints within the governing contracts.
+Interface activation is a governed act. Interfaces are established, modified, or revoked only
+through QVM governance operations. Activation requires verification that the interface contracts
+are compatible with the invariants of all participating domains. Once active, interfaces persist
+
+60
+
+
+
+until explicitly deactivated, and their constraints apply uniformly across all admissible execution
+trajectories.
+Interfaces preserve isolation by construction. Even when interaction is permitted, its scope
+is tightly constrained to the specified operator compositions. Field configurations outside the
+interface boundary remain unaffected, and no implicit channels of influence are introduced. This
+ensures that compositional interaction does not degrade the isolation guarantees established at
+the domain level.
+By defining compositional interfaces as contract-bound admissibility relations, this chapter
+establishes a field-native notion of interaction that preserves isolation while enabling cooperation.
+Interfaces become normative structures rather than technical endpoints, allowing complex multi-
+domain field systems to be assembled without collapsing governance boundaries. This framework
+prepares the ground for analyzing failure containment and isolation guarantees in composed field
+executions.
+
+4 Compositional Interfaces Between Fields
+
+Compositional interfaces provide the sole admissible mechanism by which isolated execution
+domains may interact within QVM. Unlike classical interfaces, which expose callable functions
+or shared state, compositional interfaces define governed interaction surfaces through which field
+effects may be coupled under explicit normative constraints.
+A compositional interface is defined as a contract-bound admissibility relation between two or more
+execution domains. It specifies a restricted set of operator interactions that are permitted to cross
+domain boundaries, together with the conditions under which such interactions are admissible.
+The interface does not transmit commands or data; it permits specific field transformations
+whose effects are jointly governed.
+Formally, let DA and DB denote two execution domains under conditional isolation. A composi-
+tional interface IA,B defines a subset of cross-domain operator compositions
+
+IA,B ⊆ OA × OB
+
+that are admissible under a shared contract set. Any operator interaction not explicitly included
+in IA,B is categorically inadmissible.
+Interfaces are declarative rather than procedural. They do not specify how interaction occurs
+step by step, but which combined transformations are permitted in principle. This declarative
+nature ensures that interface behavior remains invariant under concurrency, nondeterminism,
+and scheduling modulation within each domain.
+Compositional interfaces are symmetric by default. Interaction effects must satisfy the active
+contracts of all participating domains simultaneously. No domain may unilaterally impose effects
+on another through an interface. Asymmetric interfaces may be defined explicitly, but only by
+encoding directional constraints within the governing contracts.
+Interface activation is a governed act. Interfaces are established, modified, or revoked only
+through QVM governance operations. Activation requires verification that the interface contracts
+are compatible with the invariants of all participating domains. Once active, interfaces persist
+until explicitly deactivated, and their constraints apply uniformly across all admissible execution
+trajectories.
+Interfaces preserve isolation by construction. Even when interaction is permitted, its scope
+is tightly constrained to the specified operator compositions. Field configurations outside the
+interface boundary remain unaffected, and no implicit channels of influence are introduced. This
+
+61
+
+
+
+ensures that compositional interaction does not degrade the isolation guarantees established at
+the domain level.
+By defining compositional interfaces as contract-bound admissibility relations, this chapter
+establishes a field-native notion of interaction that preserves isolation while enabling cooperation.
+Interfaces become normative structures rather than technical endpoints, allowing complex multi-
+domain field systems to be assembled without collapsing governance boundaries. This framework
+prepares the ground for analyzing failure containment and isolation guarantees in composed field
+executions.
+
+5 From Isolated Fields to Governed Field Systems
+The preceding chapters have established execution domains as isolation primitives, distinguished
+absolute and conditional isolation, formalized compositional interfaces, and demonstrated struc-
+tural failure containment. Together, these mechanisms transform isolated field executions into
+components of governed field systems. This chapter articulates that transition and clarifies its
+systemic implications.
+A governed field system is defined as a structured ensemble of execution domains whose interac-
+tions, isolation boundaries, and governance contexts are explicitly specified and enforced. Such
+systems do not emerge from ad hoc integration of executions, but from deliberate governance
+design. Isolation provides safety, composition provides cooperation, and governance ensures that
+both coexist without compromise.
+Crucially, governance does not homogenize execution. Individual domains may operate under
+different execution modes, contract sets, and admissibility constraints while remaining part
+of a coherent system. The system-level behavior emerges from the controlled interaction of
+heterogeneous domains rather than from centralized execution control.
+System formation proceeds by explicit acts of governance. Domains are admitted, composed,
+reconfigured, or retired through QVM operations that preserve all active invariants. These acts
+do not intervene in execution dynamics; they redefine the permissible structure of interaction.
+System evolution is therefore discrete and declarative at the governance layer, continuous and
+dynamic at the execution layer.
+Isolation guarantees remain intact at system scale. Failure containment, non-interference, and
+auditability properties proven for individual domains extend compositionally to governed field
+systems. The system does not introduce new channels of influence beyond those explicitly
+authorized. As a result, large-scale systems retain the same structural guarantees as their
+constituent domains.
+Governed field systems enable new computational architectures. Multi-tenant execution, co-
+operative computation across organizational boundaries, controlled experimentation alongside
+production workloads, and long-lived adaptive systems all become feasible without sacrificing
+determinism bounds, safety, or accountability. These capabilities arise not from increased control
+over execution, but from precise governance of interaction.
+By moving from isolated fields to governed field systems, QVM establishes the final architectural
+layer of Book II. Field-native execution is no longer an isolated phenomenon; it becomes a
+composable, auditable, and governable substrate for complex computational infrastructures. This
+transition prepares the ground for subsequent whitepapers addressing system-scale orchestration,
+deterministic and probabilistic domain coordination, and the integration of field computing into
+real-world technological ecosystems.
+
+62
